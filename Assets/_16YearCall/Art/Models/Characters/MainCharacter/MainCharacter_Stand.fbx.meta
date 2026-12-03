@@ -3,7 +3,42 @@ guid: 5bcb7a2921917d74ca1efbed6d8ad75f
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Body_map
+    second: {fileID: 2100000, guid: 56e58ad8573038a408df4b5f6c626a00, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eyelashes_map
+    second: {fileID: 2100000, guid: e06a982303cb105459c94f56df68834e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Head_map
+    second: {fileID: 2100000, guid: 4d4e49578908d39499e765c62b333274, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LeftCornea_map
+    second: {fileID: 2100000, guid: 85ba53707d81f634cb221cc1deb49682, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RightCornea_map
+    second: {fileID: 2100000, guid: 100dc496963803440adb09e9162b3447, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TeethLower_map
+    second: {fileID: 2100000, guid: 90c955b7de5329742b9b1523326f4b8d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: outfit_map
+    second: {fileID: 2100000, guid: eb56f04aad992a6459a2abc199800736, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
