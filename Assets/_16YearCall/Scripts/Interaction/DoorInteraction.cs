@@ -3,67 +3,87 @@ using UnityEngine;
 
 public class DoorInteraction : MonoBehaviour
 {
+    [Header("Cấu hình bản lề (Cửa đơn dùng 1, cửa đôi dùng cả 2)")]
+    public Transform leftDoorPivot;
+    public Transform rightDoorPivot;
+
     [Header("Cài đặt góc mở và tốc độ")]
-    public float openAngle = 90f;
+    public float leftOpenAngle = -95f;
+    public float rightOpenAngle = 95f;
     public float openSpeed = 5f;
     public bool isOpen = false;
 
-    [Header("Khoảng cách tương tác")]
-    public float interactDistance = 2.5f;
-    public KeyCode interactKey = KeyCode.E;
-
-    private Quaternion _closedRotation;
-    private Quaternion _openRotation;
+    private Quaternion _leftClosedRot;
+    private Quaternion _leftOpenRot;
+    private Quaternion _rightClosedRot;
+    private Quaternion _rightOpenRot;
     private Coroutine _currentCoroutine;
-    private Transform _player;
 
     void Start()
     {
-        // Dùng localRotation để cửa xoay đúng trục bản lề dù đặt trong nhóm Environment
-        _closedRotation = transform.localRotation;
-        _openRotation = Quaternion.Euler(transform.localEulerAngles + new Vector3(0f, 0f, openAngle));
-
-        // Tự động tìm nhân vật theo Tag "Player"
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-        if (playerObj != null)
+        // Nếu quên kéo bản lề và đây là cửa đơn, tự lấy chính transform hiện tại
+        if (leftDoorPivot == null && rightDoorPivot == null)
         {
-            _player = playerObj.transform;
+            leftDoorPivot = transform;
+        }
+
+        if (leftDoorPivot != null)
+        {
+            _leftClosedRot = leftDoorPivot.localRotation;
+            _leftOpenRot = _leftClosedRot * Quaternion.Euler(0f, 0f, leftOpenAngle);
+        }
+
+        if (rightDoorPivot != null)
+        {
+            _rightClosedRot = rightDoorPivot.localRotation;
+            _rightOpenRot = _rightClosedRot * Quaternion.Euler(0f, 0f, rightOpenAngle);
         }
     }
 
-    void Update()
+    public void Interact()
     {
-        if (Input.GetKeyDown(interactKey) && IsPlayerNearby())
+        if (_currentCoroutine != null)
         {
-            if (_currentCoroutine != null)
-            {
-                StopCoroutine(_currentCoroutine);
-            }
-            _currentCoroutine = StartCoroutine(ToggleDoor());
+            StopCoroutine(_currentCoroutine);
         }
-    }
-
-    private bool IsPlayerNearby()
-    {
-        if (_player == null) return false;
-        return Vector3.Distance(transform.position, _player.position) <= interactDistance;
+        _currentCoroutine = StartCoroutine(ToggleDoor());
     }
 
     private IEnumerator ToggleDoor()
     {
-        Quaternion targetRotation = isOpen ? _closedRotation : _openRotation;
-        isOpen = !isOpen;
+        bool targetState = !isOpen;
+        isOpen = targetState;
 
-        while (Quaternion.Angle(transform.localRotation, targetRotation) > 0.01f)
+        Quaternion targetLeft = targetState ? _leftOpenRot : _leftClosedRot;
+        Quaternion targetRight = targetState ? _rightOpenRot : _rightClosedRot;
+
+        float elapsed = 0f;
+        while (elapsed < 1.5f)
         {
-            transform.localRotation = Quaternion.Lerp(
-                transform.localRotation,
-                targetRotation,
-                Time.deltaTime * openSpeed
-            );
+            elapsed += Time.deltaTime;
+
+            if (leftDoorPivot != null)
+            {
+                leftDoorPivot.localRotation = Quaternion.Lerp(
+                    leftDoorPivot.localRotation,
+                    targetLeft,
+                    Time.deltaTime * openSpeed
+                );
+            }
+
+            if (rightDoorPivot != null)
+            {
+                rightDoorPivot.localRotation = Quaternion.Lerp(
+                    rightDoorPivot.localRotation,
+                    targetRight,
+                    Time.deltaTime * openSpeed
+                );
+            }
+
             yield return null;
         }
 
-        transform.localRotation = targetRotation;
+        if (leftDoorPivot != null) leftDoorPivot.localRotation = targetLeft;
+        if (rightDoorPivot != null) rightDoorPivot.localRotation = targetRight;
     }
 }
