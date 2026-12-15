@@ -1,0 +1,89 @@
+using System.Collections;
+using UnityEngine;
+
+public class DoorInteraction : MonoBehaviour
+{
+    [Header("Cấu hình bản lề (Cửa đơn dùng 1, cửa đôi dùng cả 2)")]
+    public Transform leftDoorPivot;
+    public Transform rightDoorPivot;
+
+    [Header("Cài đặt góc mở và tốc độ")]
+    public float leftOpenAngle = -95f;
+    public float rightOpenAngle = 95f;
+    public float openSpeed = 5f;
+    public bool isOpen = false;
+
+    private Quaternion _leftClosedRot;
+    private Quaternion _leftOpenRot;
+    private Quaternion _rightClosedRot;
+    private Quaternion _rightOpenRot;
+    private Coroutine _currentCoroutine;
+
+    void Start()
+    {
+        // Nếu quên kéo bản lề và đây là cửa đơn, tự lấy chính transform hiện tại
+        if (leftDoorPivot == null && rightDoorPivot == null)
+        {
+            leftDoorPivot = transform;
+        }
+
+        if (leftDoorPivot != null)
+        {
+            _leftClosedRot = leftDoorPivot.localRotation;
+            _leftOpenRot = _leftClosedRot * Quaternion.Euler(0f, 0f, leftOpenAngle);
+        }
+
+        if (rightDoorPivot != null)
+        {
+            _rightClosedRot = rightDoorPivot.localRotation;
+            _rightOpenRot = _rightClosedRot * Quaternion.Euler(0f, 0f, rightOpenAngle);
+        }
+    }
+
+    public void Interact()
+    {
+        if (_currentCoroutine != null)
+        {
+            StopCoroutine(_currentCoroutine);
+        }
+        _currentCoroutine = StartCoroutine(ToggleDoor());
+    }
+
+    private IEnumerator ToggleDoor()
+    {
+        bool targetState = !isOpen;
+        isOpen = targetState;
+
+        Quaternion targetLeft = targetState ? _leftOpenRot : _leftClosedRot;
+        Quaternion targetRight = targetState ? _rightOpenRot : _rightClosedRot;
+
+        float elapsed = 0f;
+        while (elapsed < 1.5f)
+        {
+            elapsed += Time.deltaTime;
+
+            if (leftDoorPivot != null)
+            {
+                leftDoorPivot.localRotation = Quaternion.Lerp(
+                    leftDoorPivot.localRotation,
+                    targetLeft,
+                    Time.deltaTime * openSpeed
+                );
+            }
+
+            if (rightDoorPivot != null)
+            {
+                rightDoorPivot.localRotation = Quaternion.Lerp(
+                    rightDoorPivot.localRotation,
+                    targetRight,
+                    Time.deltaTime * openSpeed
+                );
+            }
+
+            yield return null;
+        }
+
+        if (leftDoorPivot != null) leftDoorPivot.localRotation = targetLeft;
+        if (rightDoorPivot != null) rightDoorPivot.localRotation = targetRight;
+    }
+}
