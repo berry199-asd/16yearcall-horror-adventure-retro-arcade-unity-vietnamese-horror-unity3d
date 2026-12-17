@@ -8,6 +8,11 @@ public class PlayerMovement : MonoBehaviour
     public float crouchSpeed = 1.2f;
     public float gravity = -19.82f;
 
+    [Header("Cúi người (Crouch)")]
+    public float crouchHeight = 1.0f;
+    public float crouchCameraY = 0.95f;
+    public float crouchTransitionSpeed = 10f;
+
     [Header("Xoay camera (góc nhìn thứ nhất)")]
     public Transform playerCamera;
     public float mouseSensitivity = 2f;
@@ -20,11 +25,26 @@ public class PlayerMovement : MonoBehaviour
     private float xRotation = 0f;
     private bool isCrouching = false;
 
+    private float standingHeight;
+    private Vector3 standingCenter;
+    private float standingCameraY;
+
     private void Start()
     {
         controller = GetComponent<CharacterController>();
         if (animator == null)
             animator = GetComponent<Animator>();
+
+        if (controller != null)
+        {
+            standingHeight = controller.height;
+            standingCenter = controller.center;
+        }
+
+        if (playerCamera != null)
+        {
+            standingCameraY = playerCamera.localPosition.y;
+        }
 
         // Khóa và ẩn con trỏ chuột khi chơi
         Cursor.lockState = CursorLockMode.Locked;
@@ -54,6 +74,8 @@ public class PlayerMovement : MonoBehaviour
         {
             isCrouching = !isCrouching;
         }
+
+        UpdateCrouchDimensions();
 
         Vector3 move = transform.right * x + transform.forward * z;
         bool isMoving = move.sqrMagnitude > 0.01f;
@@ -87,5 +109,29 @@ public class PlayerMovement : MonoBehaviour
 
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
+    }
+
+    private void UpdateCrouchDimensions()
+    {
+        if (controller != null)
+        {
+            float targetHeight = isCrouching ? crouchHeight : standingHeight;
+            float heightDelta = standingHeight - targetHeight;
+            // Giữ đáy CharacterController cố định trên mặt đất khi thay đổi chiều cao
+            Vector3 targetCenter = isCrouching
+                ? new Vector3(standingCenter.x, standingCenter.y - heightDelta * 0.5f, standingCenter.z)
+                : standingCenter;
+
+            controller.height = Mathf.Lerp(controller.height, targetHeight, crouchTransitionSpeed * Time.deltaTime);
+            controller.center = Vector3.Lerp(controller.center, targetCenter, crouchTransitionSpeed * Time.deltaTime);
+        }
+
+        if (playerCamera != null)
+        {
+            float targetCamY = isCrouching ? crouchCameraY : standingCameraY;
+            Vector3 camPos = playerCamera.localPosition;
+            camPos.y = Mathf.Lerp(camPos.y, targetCamY, crouchTransitionSpeed * Time.deltaTime);
+            playerCamera.localPosition = camPos;
+        }
     }
 }
