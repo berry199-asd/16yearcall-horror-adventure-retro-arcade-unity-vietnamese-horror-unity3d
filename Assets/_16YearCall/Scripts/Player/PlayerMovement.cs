@@ -1,33 +1,39 @@
 using UnityEngine;
 
-[RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Tốc độ di chuyển")]
-    public float walkSpeed = 3.5f;
-    public float runSpeed = 6.5f;
-    public float gravity = -19.62f;
+    public float walkSpeed = 2f;
+    public float runSpeed = 4.5f;
+    public float crouchSpeed = 1.2f;
+    public float gravity = -19.82f;
 
-    [Header("Xoay camera (Tùy chọn cho góc nhìn thứ 1)")]
+    [Header("Xoay camera (góc nhìn thứ nhất)")]
     public Transform playerCamera;
-    public float mouseSensitivity = 2.0f;
+    public float mouseSensitivity = 2f;
+
+    [Header("Animation")]
+    [SerializeField] private Animator animator;
 
     private CharacterController controller;
     private Vector3 velocity;
     private float xRotation = 0f;
+    private bool isCrouching = false;
 
-    void Start()
+    private void Start()
     {
         controller = GetComponent<CharacterController>();
+        if (animator == null)
+            animator = GetComponent<Animator>();
 
-        // Khóa con trỏ chuột vào giữa màn hình khi chơi
+        // Khóa và ẩn con trỏ chuột khi chơi
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
-    void Update()
+    private void Update()
     {
-        // 1. Xoay góc nhìn bằng chuột (nếu đã gán Camera)
+        // --- 1. Xoay Camera theo chuột ---
         if (playerCamera != null)
         {
             float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
@@ -40,22 +46,45 @@ public class PlayerMovement : MonoBehaviour
             transform.Rotate(Vector3.up * mouseX);
         }
 
-        // 2. Kiểm tra chạm đất để reset trọng lực
-        if (controller.isGrounded && velocity.y < 0)
+        // --- 2. Di chuyển & Đi khom ---
+        float x = Input.GetAxis("Horizontal");
+        float z = Input.GetAxis("Vertical");
+
+        if (Input.GetKeyDown(KeyCode.C))
         {
-            velocity.y = -2f;
+            isCrouching = !isCrouching;
         }
 
-        // 3. Nhận phím di chuyển (WASD / Mũi tên) và phím chạy (Left Shift)
-        float moveX = Input.GetAxis("Horizontal");
-        float moveZ = Input.GetAxis("Vertical");
+        Vector3 move = transform.right * x + transform.forward * z;
+        bool isMoving = move.sqrMagnitude > 0.01f;
+        bool isRunning = isMoving && !isCrouching && Input.GetKey(KeyCode.LeftShift);
 
-        Vector3 move = transform.right * moveX + transform.forward * moveZ;
-        float currentSpeed = Input.GetKey(KeyCode.LeftShift) ? runSpeed : walkSpeed;
+        float currentSpeed = 0f;
+        if (isMoving)
+        {
+            if (isCrouching) currentSpeed = crouchSpeed;
+            else if (isRunning) currentSpeed = runSpeed;
+            else currentSpeed = walkSpeed;
+        }
 
-        controller.Move(move * currentSpeed * Time.deltaTime);
+        controller.Move(move.normalized * currentSpeed * Time.deltaTime);
 
-        // 4. Áp dụng trọng lực để không bị bay lơ lửng
+        // --- 3. Cập nhật Animation ---
+        if (animator != null)
+        {
+            animator.SetFloat("Speed", currentSpeed, 0.1f, Time.deltaTime);
+            animator.SetBool("IsCrouching", isCrouching);
+
+            if (isRunning && Input.GetKeyDown(KeyCode.Q))
+            {
+                animator.SetTrigger("LookBehind");
+            }
+        }
+
+        // --- 4. Trọng lực ---
+        if (controller.isGrounded && velocity.y < 0)
+            velocity.y = -2f;
+
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
     }
