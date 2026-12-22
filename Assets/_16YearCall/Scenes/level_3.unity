@@ -1394,7 +1394,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 1511501067}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -13465,7 +13465,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 1720877078}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -17578,7 +17578,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 823099890}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -18534,7 +18534,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 2053364356}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -20793,7 +20793,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 1877057289}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -38841,7 +38841,7 @@ MonoBehaviour:
   startPhase: 3
   sensorOrigin: {fileID: 1192293358}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -42706,7 +42706,7 @@ MonoBehaviour:
   startPhase: 2
   sensorOrigin: {fileID: 1574152934}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -51303,7 +51303,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 1760675303}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -54687,7 +54687,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 428505465}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -57466,7 +57466,7 @@ MonoBehaviour:
   startPhase: 2
   sensorOrigin: {fileID: 1390518855}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -59264,7 +59264,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 43231925}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -60343,7 +60343,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 1740352884}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -79253,7 +79253,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 1085579008}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -84535,7 +84535,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 1307293185}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -105423,7 +105423,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 695889719}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -107635,7 +107635,7 @@ MonoBehaviour:
   startPhase: 2
   sensorOrigin: {fileID: 184651283}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -123356,7 +123356,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 1741973582}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -123545,7 +123545,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 1971322182}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -157210,7 +157210,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 1349150901}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -158035,7 +158035,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 1859410621}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -179525,7 +179525,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 1978127339}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -180370,7 +180370,7 @@ MonoBehaviour:
   startPhase: 2
   sensorOrigin: {fileID: 178811633}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -180487,7 +180487,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 1150888315}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -185453,7 +185453,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 2046389879}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -194429,7 +194429,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 5448550}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -199465,7 +199465,7 @@ MonoBehaviour:
   startPhase: 3
   sensorOrigin: {fileID: 1105346729}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -210618,7 +210618,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 1495713276}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -214479,7 +214479,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 4546226878383801399}
   detectRange: 5
-  detectAngle: 20
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
