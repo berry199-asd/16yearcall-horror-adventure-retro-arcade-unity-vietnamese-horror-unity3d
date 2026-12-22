@@ -351,7 +351,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 1845749293}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -864,7 +864,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 216571229108289198, guid: 14dfe953897ac6f4090f5717be74125f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -20.3
+      value: -23.72
       objectReference: {fileID: 0}
     - target: {fileID: 216571229108289198, guid: 14dfe953897ac6f4090f5717be74125f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -9633,7 +9633,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -12554,7 +12554,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -54168,7 +54168,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -65689,7 +65689,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 2129565194}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -70955,7 +70955,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -71500,7 +71500,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -71627,7 +71627,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -71759,7 +71759,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -75467,7 +75467,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 755164479}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -81367,7 +81367,7 @@ MonoBehaviour:
   startPhase: 2
   sensorOrigin: {fileID: 92304234}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -86755,7 +86755,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 498503820}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -88271,7 +88271,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -100259,7 +100259,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 759879925}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -126323,7 +126323,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 761902580}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -126737,7 +126737,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 2090637712}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -137201,7 +137201,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -144874,7 +144874,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 1922485692}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -149129,7 +149129,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -152103,7 +152103,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -158176,7 +158176,7 @@ MonoBehaviour:
   startPhase: 2
   sensorOrigin: {fileID: 763372922}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -174201,7 +174201,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -178773,7 +178773,7 @@ MonoBehaviour:
   startPhase: 1
   sensorOrigin: {fileID: 1986788548}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -186016,7 +186016,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 75051076}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -186999,7 +186999,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -187136,7 +187136,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 1523188182}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -188782,7 +188782,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 1684199899}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -190022,7 +190022,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 1547033197}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -190161,7 +190161,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -191098,7 +191098,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 1013449314}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -194365,7 +194365,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -205182,7 +205182,7 @@ MonoBehaviour:
   startPhase: 2
   sensorOrigin: {fileID: 1379953762}
   detectRange: 6
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -205321,7 +205321,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -206896,7 +206896,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 6
-  m_SpotAngle: 24.867414
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -218228,7 +218228,7 @@ MonoBehaviour:
   startPhase: 0
   sensorOrigin: {fileID: 6317364000789499149}
   detectRange: 4
-  detectAngle: 12.7
+  detectAngle: 30
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
@@ -224659,7 +224659,7 @@ Light:
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
   m_Range: 4.01
-  m_SpotAngle: 30
+  m_SpotAngle: 51.37
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
