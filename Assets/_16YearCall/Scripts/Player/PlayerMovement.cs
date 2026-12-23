@@ -24,6 +24,9 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 velocity;
     private float xRotation = 0f;
     private bool isCrouching = false;
+    public bool IsCrouching => isCrouching;
+    public bool IsMoving { get; private set; }
+    public bool IsRunning { get; private set; }
 
     private float standingHeight;
     private Vector3 standingCenter;
@@ -80,6 +83,8 @@ public class PlayerMovement : MonoBehaviour
         Vector3 move = transform.right * x + transform.forward * z;
         bool isMoving = move.sqrMagnitude > 0.01f;
         bool isRunning = isMoving && !isCrouching && Input.GetKey(KeyCode.LeftShift);
+        IsMoving = isMoving;
+        IsRunning = isRunning;
 
         float currentSpeed = 0f;
         if (isMoving)
