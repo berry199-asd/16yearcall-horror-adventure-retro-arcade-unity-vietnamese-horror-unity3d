@@ -27,7 +27,7 @@ public class PlayerInteract : MonoBehaviour
 
         DoorInteraction targetDoor = null;
 
-        if (Physics.Raycast(ray, out hit, interactRange))
+        if (Physics.Raycast(ray, out hit, interactRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
             // Tìm script DoorInteraction trên vật trúng tia hoặc trên đối tượng cha (DoorPivot)
             targetDoor = hit.collider.GetComponentInParent<DoorInteraction>();

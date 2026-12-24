@@ -42,18 +42,38 @@ public class DoorInteraction : MonoBehaviour
 
     public void Interact()
     {
+        SetDoorOpen(!isOpen);
+    }
+
+    public void Open()
+    {
+        if (!isOpen)
+        {
+            SetDoorOpen(true);
+        }
+    }
+
+    public void Close()
+    {
+        if (isOpen)
+        {
+            SetDoorOpen(false);
+        }
+    }
+
+    private void SetDoorOpen(bool targetState)
+    {
+        isOpen = targetState;
+
         if (_currentCoroutine != null)
         {
             StopCoroutine(_currentCoroutine);
         }
-        _currentCoroutine = StartCoroutine(ToggleDoor());
+        _currentCoroutine = StartCoroutine(AnimateDoor(targetState));
     }
 
-    private IEnumerator ToggleDoor()
+    private IEnumerator AnimateDoor(bool targetState)
     {
-        bool targetState = !isOpen;
-        isOpen = targetState;
-
         Quaternion targetLeft = targetState ? _leftOpenRot : _leftClosedRot;
         Quaternion targetRight = targetState ? _rightOpenRot : _rightClosedRot;
 
@@ -85,5 +105,6 @@ public class DoorInteraction : MonoBehaviour
 
         if (leftDoorPivot != null) leftDoorPivot.localRotation = targetLeft;
         if (rightDoorPivot != null) rightDoorPivot.localRotation = targetRight;
+        _currentCoroutine = null;
     }
 }
