@@ -13,14 +13,26 @@ public class DoorInteraction : MonoBehaviour
     public float openSpeed = 5f;
     public bool isOpen = false;
 
+    [Header("Lưu trạng thái (tùy chọn)")]
+    public string doorId;
+
     private Quaternion _leftClosedRot;
     private Quaternion _leftOpenRot;
     private Quaternion _rightClosedRot;
     private Quaternion _rightOpenRot;
     private Coroutine _currentCoroutine;
+    private bool _initialized;
 
     void Start()
     {
+        EnsureInitialized();
+    }
+
+    private void EnsureInitialized()
+    {
+        if (_initialized) return;
+        _initialized = true;
+
         // Nếu quên kéo bản lề và đây là cửa đơn, tự lấy chính transform hiện tại
         if (leftDoorPivot == null && rightDoorPivot == null)
         {
@@ -38,6 +50,20 @@ public class DoorInteraction : MonoBehaviour
             _rightClosedRot = rightDoorPivot.localRotation;
             _rightOpenRot = _rightClosedRot * Quaternion.Euler(0f, 0f, rightOpenAngle);
         }
+    }
+
+    public void SetOpenInstant(bool open)
+    {
+        EnsureInitialized();
+        if (_currentCoroutine != null)
+        {
+            StopCoroutine(_currentCoroutine);
+            _currentCoroutine = null;
+        }
+
+        isOpen = open;
+        if (leftDoorPivot != null) leftDoorPivot.localRotation = open ? _leftOpenRot : _leftClosedRot;
+        if (rightDoorPivot != null) rightDoorPivot.localRotation = open ? _rightOpenRot : _rightClosedRot;
     }
 
     public void Interact()

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +13,10 @@ public class PlayerInteract : MonoBehaviour
     public Color normalColor = Color.white;
     public Color highlightColor = Color.red;
 
+    [Header("HUD Nhặt đồ / Tương tác (Tùy chọn)")]
+    public TMP_Text interactPromptText;
+    public UIToast toastNotification;
+
     private Camera _cam;
 
     void Start()
@@ -21,28 +26,72 @@ public class PlayerInteract : MonoBehaviour
 
     void Update()
     {
+        if (_cam == null) return;
+
+        KeyCode activeKey = SettingsManager.Instance != null
+            ? SettingsManager.Instance.GetKey("Interact", interactKey)
+            : interactKey;
+
         // Bắn một tia vô hình từ chính giữa màn hình (0.5, 0.5) về phía trước
         Ray ray = _cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         RaycastHit hit;
 
         DoorInteraction targetDoor = null;
+        WorldItemPickup targetPickup = null;
 
         if (Physics.Raycast(ray, out hit, interactRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
-            // Tìm script DoorInteraction trên vật trúng tia hoặc trên đối tượng cha (DoorPivot)
             targetDoor = hit.collider.GetComponentInParent<DoorInteraction>();
+            if (targetDoor == null)
+                targetPickup = hit.collider.GetComponentInParent<WorldItemPickup>();
         }
 
-        // Đổi màu tâm nhìn khi chỉ đúng vào cánh cửa có thể mở
+        bool hasTarget = targetDoor != null || targetPickup != null;
+
+        // Đổi màu tâm nhìn khi chỉ đúng vào vật có thể tương tác
         if (crosshairImage != null)
         {
-            crosshairImage.color = (targetDoor != null) ? highlightColor : normalColor;
+            crosshairImage.color = hasTarget ? highlightColor : normalColor;
         }
 
-        // Chỉ mở cửa khi tâm nhìn đang chỉ vào cửa và nhấn E
-        if (targetDoor != null && Input.GetKeyDown(interactKey))
+        if (interactPromptText != null)
         {
-            targetDoor.Interact();
+            if (targetPickup != null && targetPickup.itemData != null)
+            {
+                interactPromptText.gameObject.SetActive(true);
+                interactPromptText.text = $"{activeKey}: Nhặt {targetPickup.itemData.itemName}";
+            }
+            else if (targetDoor != null)
+            {
+                interactPromptText.gameObject.SetActive(true);
+                interactPromptText.text = $"{activeKey}: {(targetDoor.isOpen ? "Đóng cửa" : "Mở cửa")}";
+            }
+            else
+            {
+                interactPromptText.gameObject.SetActive(false);
+            }
+        }
+
+        if (Input.GetKeyDown(activeKey))
+        {
+            if (targetDoor != null)
+            {
+                targetDoor.Interact();
+            }
+            else if (targetPickup != null && targetPickup.itemData != null)
+            {
+                string itemName = targetPickup.itemData.itemName;
+                if (targetPickup.TryPickup())
+                {
+                    if (toastNotification != null)
+                        toastNotification.Show($"Đã nhận: {itemName}");
+                }
+                else
+                {
+                    if (toastNotification != null)
+                        toastNotification.Show("Túi đồ đã đầy", new Color32(0xD9, 0xA4, 0x41, 0xFF));
+                }
+            }
         }
     }
 }

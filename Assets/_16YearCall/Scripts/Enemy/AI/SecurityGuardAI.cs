@@ -77,6 +77,8 @@ public class SecurityGuardAI : MonoBehaviour
     private float lastLoudNoiseTime = -10f;
     private bool gameOverTriggered = false;
 
+    public bool IsAlerted => state == GuardState.Caught || detection > 0.05f || noiseLookTimer > 0f;
+
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -333,6 +335,9 @@ public class SecurityGuardAI : MonoBehaviour
     {
         if (gameOverTriggered) return;
         gameOverTriggered = true;
+
+        if (SaveSystem.Instance != null) SaveSystem.Instance.RegisterDeath();
+        if (UIStackManager.Instance != null) UIStackManager.Instance.IsGameplayBlocked = true;
 
         Debug.Log($"Bị {gameObject.name} phát hiện - THUA GAME!");
 

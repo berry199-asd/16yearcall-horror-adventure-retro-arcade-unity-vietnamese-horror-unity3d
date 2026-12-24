@@ -30,7 +30,7 @@ public class UIPopup : MonoBehaviour
         string confirmText, Action onConfirm,
         string cancelText = "Hủy", Action onCancel = null)
     {
-        PrepareOpen();
+        PrepareOpen(title, message);
         SetupButtons(confirmText, onConfirm, cancelText, onCancel, null, null);
         FocusButton(secondaryButton != null ? secondaryButton.gameObject : primaryButton.gameObject);
     }
@@ -42,7 +42,7 @@ public class UIPopup : MonoBehaviour
         string btn2Text, Action onBtn2,
         string btn3Text, Action onBtn3)
     {
-        PrepareOpen();
+        PrepareOpen(title, message);
         SetupButtons(btn1Text, onBtn1, btn2Text, onBtn2, btn3Text, onBtn3);
         FocusButton(primaryButton.gameObject);
     }
@@ -53,10 +53,8 @@ public class UIPopup : MonoBehaviour
         string keepText, Action onKeep,
         string revertText, Action onRevert)
     {
-        PrepareOpen();
+        PrepareOpen(title, message);
         SetupButtons(keepText, onKeep, revertText, onRevert, null, null);
-        if (titleText != null) titleText.text = title;
-        if (messageText != null) messageText.text = message;
 
         if (countdownRoutine != null) StopCoroutine(countdownRoutine);
         countdownRoutine = StartCoroutine(CountdownRoutine(seconds, onRevert));
@@ -66,8 +64,6 @@ public class UIPopup : MonoBehaviour
     public void ShowTwoButtonsWithText(string title, string message,
         string confirmText, Action onConfirm, string cancelText, Action onCancel)
     {
-        if (titleText != null) titleText.text = title;
-        if (messageText != null) messageText.text = message;
         ShowTwoButtons(title, message, confirmText, onConfirm, cancelText, onCancel);
     }
 
@@ -84,12 +80,14 @@ public class UIPopup : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(previousSelected);
     }
 
-    private void PrepareOpen()
+    private void PrepareOpen(string title, string message)
     {
         previousSelected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
         gameObject.SetActive(true);
         if (countdownText != null) countdownText.gameObject.SetActive(false);
         if (countdownBar != null) countdownBar.gameObject.SetActive(false);
+        if (titleText != null) titleText.text = title;
+        if (messageText != null) messageText.text = message;
     }
 
     private void SetupButtons(

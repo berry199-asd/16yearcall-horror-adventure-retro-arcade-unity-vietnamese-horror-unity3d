@@ -24,7 +24,11 @@ public class FlashlightToggle : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(toggleKey) && flashlight != null)
+        KeyCode activeKey = SettingsManager.Instance != null
+            ? SettingsManager.Instance.GetKey("Flashlight", toggleKey)
+            : toggleKey;
+
+        if (Input.GetKeyDown(activeKey) && flashlight != null)
         {
             flashlight.enabled = !flashlight.enabled;
         }

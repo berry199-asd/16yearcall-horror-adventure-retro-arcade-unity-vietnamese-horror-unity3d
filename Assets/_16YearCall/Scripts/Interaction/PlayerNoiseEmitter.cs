@@ -34,8 +34,12 @@ public class PlayerNoiseEmitter : MonoBehaviour
         emitTimer -= Time.deltaTime;
         if (emitTimer > 0f) return;
 
+        KeyCode activeRunKey = SettingsManager.Instance != null
+            ? SettingsManager.Instance.GetKey("Run", runKey)
+            : runKey;
+
         bool isMoving = speed > minMoveSpeed;
-        bool isRunning = isMoving && Input.GetKey(runKey);
+        bool isRunning = isMoving && Input.GetKey(activeRunKey);
         bool isTestingNoise = Input.GetKey(testLoudNoiseKey);
 
         if (isTestingNoise || isRunning)

@@ -26,8 +26,11 @@ public class MainMenuBackdropLoader : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        // Sau này có SaveSystem thì lấy chapterIndex từ SaveSystem; tạm thời đọc từ PlayerPrefs (mặc định Chương 1)
         int chapter = PlayerPrefs.GetInt(LastChapterKey, 1);
+        if (SaveSystem.Instance != null && SaveSystem.Instance.TryLoadForMenu(out SaveData saveData, out _))
+        {
+            chapter = saveData.chapterIndex;
+        }
         LoadBackdropForChapter(chapter);
     }
 

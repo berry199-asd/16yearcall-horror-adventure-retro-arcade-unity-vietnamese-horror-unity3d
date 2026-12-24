@@ -56,11 +56,18 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        var settings = SettingsManager.Instance;
+        float sensitivity = settings != null ? settings.SavedConfig.mouseSensitivity : mouseSensitivity;
+        bool invertY = settings != null && settings.SavedConfig.invertY;
+        bool crouchIsToggle = settings == null || settings.SavedConfig.crouchIsToggle;
+        KeyCode crouchKey = settings != null ? settings.GetKey("Crouch", KeyCode.C) : KeyCode.C;
+        KeyCode runKey = settings != null ? settings.GetKey("Run", KeyCode.LeftShift) : KeyCode.LeftShift;
+
         // --- 1. Xoay Camera theo chuột ---
         if (playerCamera != null)
         {
-            float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
-            float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+            float mouseX = Input.GetAxis("Mouse X") * sensitivity;
+            float mouseY = Input.GetAxis("Mouse Y") * sensitivity * (invertY ? -1f : 1f);
 
             xRotation -= mouseY;
             xRotation = Mathf.Clamp(xRotation, -80f, 80f);
@@ -73,16 +80,21 @@ public class PlayerMovement : MonoBehaviour
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
 
-        if (Input.GetKeyDown(KeyCode.C))
+        if (crouchIsToggle)
         {
-            isCrouching = !isCrouching;
+            if (Input.GetKeyDown(crouchKey))
+                isCrouching = !isCrouching;
+        }
+        else
+        {
+            isCrouching = Input.GetKey(crouchKey);
         }
 
         UpdateCrouchDimensions();
 
         Vector3 move = transform.right * x + transform.forward * z;
         bool isMoving = move.sqrMagnitude > 0.01f;
-        bool isRunning = isMoving && !isCrouching && Input.GetKey(KeyCode.LeftShift);
+        bool isRunning = isMoving && !isCrouching && Input.GetKey(runKey);
         IsMoving = isMoving;
         IsRunning = isRunning;
 
