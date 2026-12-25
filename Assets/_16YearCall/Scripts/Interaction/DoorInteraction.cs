@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class DoorInteraction : MonoBehaviour
 {
@@ -15,6 +16,18 @@ public class DoorInteraction : MonoBehaviour
 
     [Header("Lưu trạng thái (tùy chọn)")]
     public string doorId;
+
+    [Header("Âm thanh cửa (3D SFX)")]
+    public AudioSource doorAudioSource;
+    public AudioMixerGroup sfxMixerGroup;
+    public AudioClip[] doorSounds;
+    [Range(0f, 1f)] public float soundVolume = 0.85f;
+    public float minPitch = 0.92f;
+    public float maxPitch = 1.08f;
+    public float minHearDistance = 1.5f;
+    public float maxHearDistance = 12f;
+
+    private int _lastClipIndex = -1;
 
     private Quaternion _leftClosedRot;
     private Quaternion _leftOpenRot;
@@ -49,6 +62,26 @@ public class DoorInteraction : MonoBehaviour
         {
             _rightClosedRot = rightDoorPivot.localRotation;
             _rightOpenRot = _rightClosedRot * Quaternion.Euler(0f, 0f, rightOpenAngle);
+        }
+        if (doorAudioSource == null)
+        {
+            doorAudioSource = GetComponent<AudioSource>();
+            if (doorAudioSource == null)
+            {
+                doorAudioSource = gameObject.AddComponent<AudioSource>();
+            }
+        }
+
+        doorAudioSource.playOnAwake = false;
+        doorAudioSource.loop = false;
+        doorAudioSource.spatialBlend = 1f; // 1 = âm thanh 3D hoàn toàn
+        doorAudioSource.rolloffMode = AudioRolloffMode.Linear;
+        doorAudioSource.minDistance = minHearDistance;
+        doorAudioSource.maxDistance = maxHearDistance;
+
+        if (sfxMixerGroup != null)
+        {
+            doorAudioSource.outputAudioMixerGroup = sfxMixerGroup;
         }
     }
 
@@ -89,7 +122,9 @@ public class DoorInteraction : MonoBehaviour
 
     private void SetDoorOpen(bool targetState)
     {
+        EnsureInitialized();
         isOpen = targetState;
+        PlayDoorSound();
 
         if (_currentCoroutine != null)
         {
@@ -132,5 +167,26 @@ public class DoorInteraction : MonoBehaviour
         if (leftDoorPivot != null) leftDoorPivot.localRotation = targetLeft;
         if (rightDoorPivot != null) rightDoorPivot.localRotation = targetRight;
         _currentCoroutine = null;
+    }
+    private void PlayDoorSound()
+    {
+        if (doorAudioSource == null || doorSounds == null || doorSounds.Length == 0)
+            return;
+
+        int index = Random.Range(0, doorSounds.Length);
+        if (doorSounds.Length > 1 && index == _lastClipIndex)
+        {
+            index = (index + Random.Range(1, doorSounds.Length)) % doorSounds.Length;
+        }
+        _lastClipIndex = index;
+
+        AudioClip clip = doorSounds[index];
+        if (clip == null) return;
+
+        doorAudioSource.Stop();
+        doorAudioSource.clip = clip;
+        doorAudioSource.volume = soundVolume;
+        doorAudioSource.pitch = Random.Range(minPitch, maxPitch);
+        doorAudioSource.Play();
     }
 }

@@ -67264,7 +67264,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1086794288}
-  m_VersionIndex: 4967
+  m_VersionIndex: 4985
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -94123,7 +94123,7 @@ PrefabInstance:
       objectReference: {fileID: 235405326}
     - target: {fileID: 506202733946980932, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_VersionIndex
-      value: 3391
+      value: 3409
       objectReference: {fileID: 0}
     - target: {fileID: 506202733946980932, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_SelectedEdges.Array.size
@@ -94427,7 +94427,7 @@ PrefabInstance:
       objectReference: {fileID: 647114971}
     - target: {fileID: 1010929093141898472, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_VersionIndex
-      value: 2272
+      value: 2290
       objectReference: {fileID: 0}
     - target: {fileID: 1010929093141898472, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_SelectedEdges.Array.size
@@ -94791,7 +94791,7 @@ PrefabInstance:
       objectReference: {fileID: 792277330}
     - target: {fileID: 3288989737856145031, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_VersionIndex
-      value: 4208
+      value: 4226
       objectReference: {fileID: 0}
     - target: {fileID: 3288989737856145031, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_SelectedEdges.Array.size
@@ -95107,7 +95107,7 @@ PrefabInstance:
       objectReference: {fileID: 1487784250}
     - target: {fileID: 4566611193524922745, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_VersionIndex
-      value: 2962
+      value: 2980
       objectReference: {fileID: 0}
     - target: {fileID: 4566611193524922745, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_SelectedEdges.Array.size
@@ -95407,7 +95407,7 @@ PrefabInstance:
       objectReference: {fileID: 118559793}
     - target: {fileID: 5883198636606581880, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_VersionIndex
-      value: 1719
+      value: 1737
       objectReference: {fileID: 0}
     - target: {fileID: 5919358478821709646, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_Mesh
@@ -95515,7 +95515,7 @@ PrefabInstance:
       objectReference: {fileID: 1291580006}
     - target: {fileID: 7302274302287163020, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_VersionIndex
-      value: 2987
+      value: 3005
       objectReference: {fileID: 0}
     - target: {fileID: 7302274302287163020, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_SelectedEdges.Array.size
@@ -95791,7 +95791,7 @@ PrefabInstance:
       objectReference: {fileID: 434884428}
     - target: {fileID: 8330523722492095796, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_VersionIndex
-      value: 3204
+      value: 3222
       objectReference: {fileID: 0}
     - target: {fileID: 8330523722492095796, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_SelectedEdges.Array.size
@@ -96067,7 +96067,7 @@ PrefabInstance:
       objectReference: {fileID: 1019387409}
     - target: {fileID: 8743611611156995163, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_VersionIndex
-      value: 3346
+      value: 3364
       objectReference: {fileID: 0}
     - target: {fileID: 8743611611156995163, guid: 44b512f30eb7f3b47b612c2ce28b4507, type: 3}
       propertyPath: m_Positions.Array.data[0].x
@@ -115656,6 +115656,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: c92fc4d57ab4f5b489663263f30ca048, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 14585c60aec1e31458d5299b63560dbb, type: 2}
     - target: {fileID: 919132149155446097, guid: c92fc4d57ab4f5b489663263f30ca048, type: 3}
       propertyPath: m_Name
       value: SM_Furniture_Stool_2 (1)
@@ -140797,7 +140801,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 797089101}
-  m_VersionIndex: 5052
+  m_VersionIndex: 5070
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -195398,7 +195402,7 @@ PrefabInstance:
       objectReference: {fileID: 1400960395}
     - target: {fileID: 8975445088127124741, guid: 5ee36f1ffc583d04fbfc66909b41bba5, type: 3}
       propertyPath: m_VersionIndex
-      value: 2307
+      value: 2331
       objectReference: {fileID: 0}
     - target: {fileID: 8975445088127124741, guid: 5ee36f1ffc583d04fbfc66909b41bba5, type: 3}
       propertyPath: m_Positions.Array.data[0].x
