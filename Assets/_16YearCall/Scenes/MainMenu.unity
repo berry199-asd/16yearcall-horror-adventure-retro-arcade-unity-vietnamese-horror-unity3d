@@ -1653,6 +1653,7 @@ GameObject:
   - component: {fileID: 2011683562}
   - component: {fileID: 2011683561}
   - component: {fileID: 2011683560}
+  - component: {fileID: 2011683564}
   m_Layer: 0
   m_Name: GameManagers
   m_TagString: Untagged
@@ -1715,6 +1716,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2011683564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011683559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 855b84888b0d0b64cb42b75b9c6a932c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestManager
+  questDatabase:
+  - {fileID: 11400000, guid: 1e70e4b02af0cf4478d609cead35b400, type: 2}
+  - {fileID: 11400000, guid: 68182530255950244a5af79c9620daad, type: 2}
+  - {fileID: 11400000, guid: ed02b3902154cc04291d0e6257f94ae1, type: 2}
+  autoStartEligibleOnGameplay: 1
+  mainMenuSceneName: MainMenu
+  menuBackdropScenePrefix: MenuBG_
+  debugLogs: 0
 --- !u!1 &2110320074
 GameObject:
   m_ObjectHideFlags: 0

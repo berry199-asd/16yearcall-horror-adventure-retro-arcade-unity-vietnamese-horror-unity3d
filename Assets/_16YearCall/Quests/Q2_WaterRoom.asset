@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9b5d2d2d56647f4488840c623bf823b, type: 3}
+  m_Name: Q2_WaterRoom
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  questId: q2_waterroom
+  questTitle: "T\xECm ph\xF2ng ch\u1EE9a n\u01B0\u1EDBc"
+  questDescription: "Ki\u1EC3m tra khu v\u1EF1c ph\xF2ng ch\u1EE9a n\u01B0\u1EDBc"
+  priority: 1
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 1e70e4b02af0cf4478d609cead35b400, type: 2}
+  autoStart: 1
+  objectives:
+  - objectiveId: reach_water_room
+    description: "\u0110i t\u1EDBi ph\xF2ng ch\u1EE9a n\u01B0\u1EDBc"
+    objectiveType: 2
+    targetItem: {fileID: 0}
+    targetQuest: {fileID: 0}
+    targetId: 'loc_water_room '
+    requiredAmount: 1
+    showProgressCounter: 0
+    isOptional: 0
+    syncExistingInventoryOnStart: 0
+    requireReadingDocument: 0
