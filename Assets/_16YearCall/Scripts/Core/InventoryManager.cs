@@ -22,6 +22,14 @@ public class InventoryManager : MonoBehaviour
     public bool SortAlphabetical { get; set; } = false;
 
     public event Action OnInventoryChanged;
+    /// <summary>
+    /// Phát sự kiện khi có vật phẩm mới được thêm vào túi đồ: (item, số lượng vừa thêm, mã nguồn pickup để tránh đếm trùng quest).
+    /// </summary>
+    public event Action<ItemData, int, string> OnItemAdded;
+    /// <summary>
+    /// Phát sự kiện khi người chơi đánh dấu đã đọc 1 tài liệu (itemId).
+    /// </summary>
+    public event Action<string> OnDocumentRead;
 
     private void Awake()
     {
@@ -32,6 +40,7 @@ public class InventoryManager : MonoBehaviour
 
     public ItemData FindItemById(string id)
     {
+        if (string.IsNullOrEmpty(id) || itemDatabase == null) return null;
         foreach (var item in itemDatabase)
         {
             if (item != null && item.itemId == id) return item;
@@ -39,29 +48,84 @@ public class InventoryManager : MonoBehaviour
         return null;
     }
 
+    public int GetItemCount(ItemData item)
+    {
+        if (item == null) return 0;
+        return GetItemCountById(item.itemId);
+    }
+
+    public int GetItemCountById(string itemId)
+    {
+        if (string.IsNullOrEmpty(itemId)) return 0;
+        int total = 0;
+        foreach (var slot in Slots)
+        {
+            if (slot != null && slot.item != null && slot.item.itemId == itemId)
+                total += slot.quantity;
+        }
+        return total;
+    }
+
     public bool TryAddItem(ItemData item, int amount = 1)
     {
-        if (item == null) return false;
+        return TryAddItem(item, amount, null, true);
+    }
 
-        if (item.isStackable)
+    /// <summary>
+    /// Thêm vật phẩm vào túi đồ có hỗ trợ maxStackSize và truyền nguồn pickup để hệ thống Quest không đếm trùng.
+    /// </summary>
+    public bool TryAddItem(ItemData item, int amount, string sourcePickupId, bool notifyQuest = true)
+    {
+        if (item == null || amount <= 0) return false;
+
+        int stackLimit = item.EffectiveMaxStackSize;
+        int remaining = amount;
+
+        // 1. Kiểm tra trước xem túi đồ có đủ chỗ chứa toàn bộ số lượng yêu cầu hay không
+        int freeCapacityInExisting = 0;
+        if (stackLimit > 1)
         {
-            var existing = Slots.Find(s => s.item == item);
-            if (existing != null)
+            foreach (var s in Slots)
             {
-                existing.quantity += amount;
-                OnInventoryChanged?.Invoke();
-                return true;
+                if (s != null && s.item == item && s.quantity < stackLimit)
+                    freeCapacityInExisting += (stackLimit - s.quantity);
             }
         }
 
-        if (Slots.Count >= maxSlots)
+        int overflow = Mathf.Max(0, remaining - freeCapacityInExisting);
+        int neededNewSlots = overflow > 0 ? Mathf.CeilToInt((float)overflow / stackLimit) : 0;
+        if (Slots.Count + neededNewSlots > maxSlots)
         {
             // UI hiển thị thông báo "Túi đồ đã đầy"
             return false;
         }
 
-        Slots.Add(new InventorySlot { item = item, quantity = amount });
+        // 2. Cộng dồn vào các ô hiện có trước
+        if (stackLimit > 1)
+        {
+            foreach (var s in Slots)
+            {
+                if (remaining <= 0) break;
+                if (s != null && s.item == item && s.quantity < stackLimit)
+                {
+                    int addNow = Mathf.Min(remaining, stackLimit - s.quantity);
+                    s.quantity += addNow;
+                    remaining -= addNow;
+                }
+            }
+        }
+
+        // 3. Tạo thêm ô mới nếu còn dư
+        while (remaining > 0)
+        {
+            int addNow = Mathf.Min(remaining, stackLimit);
+            Slots.Add(new InventorySlot { item = item, quantity = addNow });
+            remaining -= addNow;
+        }
+
         OnInventoryChanged?.Invoke();
+        if (notifyQuest)
+            OnItemAdded?.Invoke(item, amount, sourcePickupId);
         return true;
     }
 
@@ -183,12 +247,19 @@ public class InventoryManager : MonoBehaviour
 
     public void DropItem(InventorySlot slot, Transform playerTransform)
     {
-        if (slot == null || !slot.item.isDroppable) return;
+        if (slot == null || slot.item == null || !slot.item.isDroppable) return;
 
         if (slot.item.worldPrefab != null && playerTransform != null)
         {
             Vector3 dropPos = playerTransform.position + playerTransform.forward * 0.8f + Vector3.up * 0.5f;
-            Instantiate(slot.item.worldPrefab, dropPos, Quaternion.identity);
+            GameObject dropped = Instantiate(slot.item.worldPrefab, dropPos, Quaternion.identity);
+            WorldItemPickup pickup = dropped.GetComponentInChildren<WorldItemPickup>();
+            if (pickup != null)
+            {
+                pickup.itemData = slot.item;
+                pickup.amount = 1;
+                pickup.MarkAsDroppedItem();
+            }
         }
 
         ConsumeSlot(slot, 1);
@@ -196,6 +267,7 @@ public class InventoryManager : MonoBehaviour
 
     public void ConsumeSlot(InventorySlot slot, int amount = 1)
     {
+        if (slot == null) return;
         slot.quantity -= amount;
         if (slot.quantity <= 0) Slots.Remove(slot);
         OnInventoryChanged?.Invoke();
@@ -203,7 +275,12 @@ public class InventoryManager : MonoBehaviour
 
     public void MarkDocumentRead(string itemId)
     {
-        if (ReadDocumentIds.Add(itemId)) OnInventoryChanged?.Invoke();
+        if (string.IsNullOrEmpty(itemId)) return;
+        if (ReadDocumentIds.Add(itemId))
+        {
+            OnInventoryChanged?.Invoke();
+            OnDocumentRead?.Invoke(itemId);
+        }
     }
 
     public List<InventorySaveEntry> ExportToSave()

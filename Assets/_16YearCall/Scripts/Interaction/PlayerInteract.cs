@@ -39,6 +39,7 @@ public class PlayerInteract : MonoBehaviour
         DoorInteraction targetDoor = null;
         WorldItemPickup targetPickup = null;
         PowerBreakerInteract targetBreaker = null;
+        QuestInteractable targetQuestObj = null;
 
         if (Physics.Raycast(ray, out hit, interactRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
@@ -47,9 +48,15 @@ public class PlayerInteract : MonoBehaviour
                 targetPickup = hit.collider.GetComponentInParent<WorldItemPickup>();
             if (targetDoor == null && targetPickup == null)
                 targetBreaker = hit.collider.GetComponentInParent<PowerBreakerInteract>();
+            if (targetDoor == null && targetPickup == null && targetBreaker == null)
+            {
+                var questInteractable = hit.collider.GetComponentInParent<QuestInteractable>();
+                if (questInteractable != null && questInteractable.CanInteract)
+                    targetQuestObj = questInteractable;
+            }
         }
 
-        bool hasTarget = targetDoor != null || targetPickup != null || targetBreaker != null;
+        bool hasTarget = targetDoor != null || targetPickup != null || targetBreaker != null || targetQuestObj != null;
 
         // Đổi màu tâm nhìn khi chỉ đúng vào vật có thể tương tác
         if (crosshairImage != null)
@@ -75,6 +82,12 @@ public class PlayerInteract : MonoBehaviour
                 interactPromptText.gameObject.SetActive(true);
                 interactPromptText.text = $"{activeKey}: {targetBreaker.GetPromptText()}";
             }
+            else if (targetQuestObj != null)
+            {
+                interactPromptText.gameObject.SetActive(true);
+                string label = string.IsNullOrWhiteSpace(targetQuestObj.promptText) ? "Tương tác" : targetQuestObj.promptText;
+                interactPromptText.text = $"{activeKey}: {label}";
+            }
             else
             {
                 interactPromptText.gameObject.SetActive(false);
@@ -86,6 +99,10 @@ public class PlayerInteract : MonoBehaviour
             if (targetDoor != null)
             {
                 targetDoor.Interact();
+                if (QuestManager.Instance != null && !string.IsNullOrEmpty(targetDoor.doorId))
+                {
+                    QuestManager.Instance.NotifyInteract(targetDoor.doorId, $"door:{targetDoor.doorId}");
+                }
             }
             else if (targetPickup != null && targetPickup.itemData != null)
             {
@@ -106,6 +123,13 @@ public class PlayerInteract : MonoBehaviour
                 targetBreaker.Interact();
                 if (toastNotification != null && !targetBreaker.isPowerOn)
                     toastNotification.Show("Đã ngắt toàn bộ điện và camera!");
+            }
+            else if (targetQuestObj != null)
+            {
+                string msg = targetQuestObj.toastMessage;
+                targetQuestObj.Interact();
+                if (toastNotification != null && !string.IsNullOrWhiteSpace(msg))
+                    toastNotification.Show(msg);
             }
         }
     }

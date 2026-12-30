@@ -117,6 +117,7 @@ public class SaveSystem : MonoBehaviour
         IsUsingBackup = false;
         WorldItemPickup.ClearCollectedCache();
         if (InventoryManager.Instance != null) InventoryManager.Instance.ClearAll();
+        if (QuestManager.Instance != null) QuestManager.Instance.ResetAllQuests();
     }
 
     public bool SaveGameManual(int chapterIndex, string locationName, Camera gameplayCamera)
@@ -151,6 +152,11 @@ public class SaveSystem : MonoBehaviour
                     CurrentData.openedDoorIds.Add(d.doorId);
             }
             CurrentData.pickedWorldItemIds = WorldItemPickup.ExportCollectedIds();
+
+            if (QuestManager.Instance != null)
+            {
+                CurrentData.questState = QuestManager.Instance.ExportToSave();
+            }
 
             PlayerPrefs.SetInt("LastPlayedChapter", chapterIndex);
             PlayerPrefs.Save();
@@ -235,6 +241,11 @@ public class SaveSystem : MonoBehaviour
         }
 
         WorldItemPickup.ImportCollectedIds(CurrentData.pickedWorldItemIds);
+
+        if (QuestManager.Instance != null)
+        {
+            QuestManager.Instance.ImportFromSave(CurrentData.questState);
+        }
 
         if (CurrentData.openedDoorIds != null && CurrentData.openedDoorIds.Count > 0)
         {

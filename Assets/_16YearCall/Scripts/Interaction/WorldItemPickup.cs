@@ -7,26 +7,47 @@ public class WorldItemPickup : MonoBehaviour
 
     [Header("Thông tin vật phẩm")]
     public ItemData itemData;
-    public int amount = 1;
-    [Tooltip("ID duy nhất để lưu trạng thái đã nhặt khi Save/Load")]
+    [Min(1)] public int amount = 1;
+    [Tooltip("ID duy nhất để lưu trạng thái đã nhặt khi Save/Load và chống đếm trùng Quest")]
     public string pickupId;
+
+    private bool _isCollected;
+    private bool _isDroppedFromInventory;
 
     private void Start()
     {
-        if (!string.IsNullOrEmpty(pickupId) && CollectedIds.Contains(pickupId))
+        if (!_isDroppedFromInventory && !string.IsNullOrEmpty(pickupId) && CollectedIds.Contains(pickupId))
         {
+            _isCollected = true;
             gameObject.SetActive(false);
         }
     }
 
+    /// <summary>
+    /// Đánh dấu vật phẩm này vừa được người chơi vứt từ túi đồ ra để nhặt lại không cộng trùng tiến độ Quest.
+    /// </summary>
+    public void MarkAsDroppedItem()
+    {
+        _isDroppedFromInventory = true;
+        _isCollected = false;
+        pickupId = string.Empty;
+    }
+
     public bool TryPickup()
     {
-        if (itemData == null || InventoryManager.Instance == null) return false;
+        if (_isCollected || itemData == null || InventoryManager.Instance == null) return false;
 
-        if (!InventoryManager.Instance.TryAddItem(itemData, amount))
+        int safeAmount = Mathf.Max(1, amount);
+        string effectiveSourceId = !string.IsNullOrEmpty(pickupId)
+            ? $"pickup:{pickupId}"
+            : $"pickup_inst:{gameObject.scene.name}:{GetEntityId()}";
+
+        bool notifyQuest = !_isDroppedFromInventory;
+        if (!InventoryManager.Instance.TryAddItem(itemData, safeAmount, effectiveSourceId, notifyQuest))
             return false;
 
-        if (!string.IsNullOrEmpty(pickupId))
+        _isCollected = true;
+        if (!_isDroppedFromInventory && !string.IsNullOrEmpty(pickupId))
             CollectedIds.Add(pickupId);
 
         gameObject.SetActive(false);

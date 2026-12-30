@@ -27,4 +27,5 @@ public class SaveData
     public List<string> readDocumentIds = new List<string>();
     public List<string> openedDoorIds = new List<string>();
     public List<string> pickedWorldItemIds = new List<string>();
+    public QuestSystemSaveData questState = new QuestSystemSaveData();
 }

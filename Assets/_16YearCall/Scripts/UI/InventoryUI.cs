@@ -175,9 +175,13 @@ public class InventoryUI : MonoBehaviour, IUIScreen
         string baseName = type switch
         {
             ItemType.KeyItem => "Vật phẩm quan trọng",
+            ItemType.Key => "Chìa khóa",
+            ItemType.QuestItem => "Vật phẩm nhiệm vụ",
+            ItemType.Collectible => "Vật phẩm sưu tầm",
             ItemType.Document => "Tài liệu / Ghi chú",
             ItemType.Equipment => "Trang bị",
-            _ => "Tiêu hao"
+            ItemType.Consumable => "Tiêu hao",
+            _ => "Khác"
         };
         return equipped ? $"{baseName} (Đang trang bị)" : baseName;
     }
@@ -218,7 +222,7 @@ public class InventoryUI : MonoBehaviour, IUIScreen
     {
         if (_selectedSlot?.item == null || popup == null) return;
         ItemData item = _selectedSlot.item;
-        string warning = item.type == ItemType.KeyItem
+        string warning = item.IsQuestImportant
             ? $"CẢNH BÁO: '{item.itemName}' là vật phẩm quan trọng! Bạn có chắc muốn vứt bỏ không?"
             : $"Bạn có chắc muốn vứt bỏ '{item.itemName}' không?";
 

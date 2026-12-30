@@ -54,7 +54,7 @@ public class InventoryItemRowUI : MonoBehaviour, ISelectHandler, IPointerEnterHa
 
         if (equippedBadge != null) equippedBadge.SetActive(slot.isEquipped);
         if (unreadDot != null) unreadDot.SetActive(isUnreadDoc);
-        if (questBadge != null) questBadge.SetActive(slot.item != null && slot.item.type == ItemType.KeyItem);
+        if (questBadge != null) questBadge.SetActive(slot.item != null && slot.item.IsQuestImportant);
 
         SetSelectedVisual(isSelected);
     }

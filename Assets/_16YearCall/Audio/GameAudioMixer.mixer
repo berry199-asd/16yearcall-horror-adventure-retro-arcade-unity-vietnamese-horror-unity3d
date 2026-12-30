@@ -66,7 +66,7 @@ AudioMixerController:
   - guid: ab287c6b263ad264f98e58d04ed908df
     name: AmbientVol
   - guid: 4e02424a23a66ab42b87d76961b3cb1a
-    name: JumscareVol
+    name: JumpscareVol
   - guid: 943224ecc52445f40a03cef5f0d1f28d
     name: MasterVol
   - guid: 675ad41eb6871f94dba2495848faa767
