@@ -81,7 +81,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: e8f9a0a9aaf9a6d4a90fe1015e399468, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.25
+  m_Volume: 0.15
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -248,8 +248,8 @@ MonoBehaviour:
   distantThunderClips:
   - {fileID: 8300000, guid: 293b7536b565f744d950e09ca05c8171, type: 3}
   - {fileID: 8300000, guid: 1a764f3fe5c48eb4d91c01f3851a9da5, type: 3}
-  closePeakIntensity: 5
-  distantPeakIntensity: 2.2
+  closePeakIntensity: 45
+  distantPeakIntensity: 18
   waitBetweenStorms: {x: 8, y: 22}
 --- !u!1 &6597041033821848605
 GameObject:
@@ -277,7 +277,7 @@ Transform:
   m_GameObject: {fileID: 6597041033821848605}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -295,16 +295,16 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 891016824057578066, guid: 87fce0b4a8a5e2f4bb590e975050f502, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: e8f9a0a9aaf9a6d4a90fe1015e399468, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
-  DopplerLevel: 5
-  MinDistance: 1
+  DopplerLevel: 1
+  MinDistance: 20
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -340,7 +340,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.8
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -406,13 +406,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8050393267842093395}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0035264445, y: 0.98984563, z: -0.1398949, w: -0.02495303}
-  m_LocalPosition: {x: -34.704838, y: 2.273875, z: -137.85596}
+  m_LocalRotation: {x: 0.004375928, y: -0.98449504, z: 0.17359301, w: 0.024817126}
+  m_LocalPosition: {x: -34.704838, y: 27.3, z: -1.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8053461582552362190}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 20, y: -177.112, z: 0}
 --- !u!108 &7152877568233915250
 Light:
   m_ObjectHideFlags: 0
@@ -430,12 +430,12 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
     m_Bias: 0.05
-    m_NormalBias: 0.4
+    m_NormalBias: 0.1
     m_NearPlane: 0.2
     m_CullingMatrixOverride:
       e00: 1
@@ -490,7 +490,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
-  m_UsePipelineSettings: 1
+  m_UsePipelineSettings: 0
   m_AdditionalLightsShadowResolutionTier: 2
   m_CustomShadowLayers: 0
   m_LightCookieSize: {x: 1, y: 1}

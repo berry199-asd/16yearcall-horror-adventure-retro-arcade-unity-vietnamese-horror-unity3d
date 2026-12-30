@@ -9748,8 +9748,8 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_Intensity: 15
-  m_Range: 6
-  m_SpotAngle: 51.37
+  m_Range: 3
+  m_SpotAngle: 51.3
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
@@ -102716,11 +102716,6 @@ Transform:
   - {fileID: 85645853}
   m_Father: {fileID: 369291922}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &1102230413 stripped
-Light:
-  m_CorrespondingSourceObject: {fileID: 7152877568233915250, guid: f283c9939a53a4245bc1199622063459, type: 3}
-  m_PrefabInstance: {fileID: 4373443639105269837}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1104501367
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -190155,7 +190150,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 216571229108289198, guid: 14dfe953897ac6f4090f5717be74125f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.04818
+      value: -26.71
       objectReference: {fileID: 0}
     - target: {fileID: 216571229108289198, guid: 14dfe953897ac6f4090f5717be74125f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -190163,7 +190158,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 216571229108289198, guid: 14dfe953897ac6f4090f5717be74125f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -14.432
+      value: 10.51
       objectReference: {fileID: 0}
     - target: {fileID: 216571229108289198, guid: 14dfe953897ac6f4090f5717be74125f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -237367,10 +237362,6 @@ PrefabInstance:
       propertyPath: distantPeakIntensity
       value: 18
       objectReference: {fileID: 0}
-    - target: {fileID: 4558583948304832824, guid: f283c9939a53a4245bc1199622063459, type: 3}
-      propertyPath: 'lightningLights.Array.data[0]'
-      value: 
-      objectReference: {fileID: 1102230413}
     - target: {fileID: 4571379093725067890, guid: f283c9939a53a4245bc1199622063459, type: 3}
       propertyPath: m_LocalPosition.y
       value: 5
@@ -245238,182 +245229,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 124155166}
     m_Modifications:
-    - target: {fileID: 2479985874874545849, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: m_VelocityScale
-      value: 0.06
-      objectReference: {fileID: 0}
-    - target: {fileID: 2751400605164874726, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: m_Volume
-      value: 0.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 2832518056341449006, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2832518056341449006, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2832518056341449006, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2832518056341449006, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2832518056341449006, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2832518056341449006, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2832518056341449006, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2832518056341449006, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2832518056341449006, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 2832518056341449006, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: ShapeModule.m_Scale.x
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: ShapeModule.m_Scale.y
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: ShapeModule.m_Scale.z
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.maxNumParticles
-      value: 1000
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSize.scalar
-      value: 0.015
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSpeed.scalar
-      value: 18
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: EmissionModule.rateOverTime.scalar
-      value: 900
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startColor.maxColor.a
-      value: 0.15686275
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSize.maxCurve.m_Curve.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSpeed.maxCurve.m_Curve.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSize.maxCurve.m_Curve.Array.data[1].time
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSize.maxCurve.m_Curve.Array.data[0].value
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSize.maxCurve.m_Curve.Array.data[1].value
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSpeed.maxCurve.m_Curve.Array.data[1].time
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSpeed.maxCurve.m_Curve.Array.data[0].value
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSpeed.maxCurve.m_Curve.Array.data[1].value
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[1].time
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSize.maxCurve.m_Curve.Array.data[0].inWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSize.maxCurve.m_Curve.Array.data[1].inWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[0].value
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[1].value
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSize.maxCurve.m_Curve.Array.data[0].outWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSize.maxCurve.m_Curve.Array.data[1].outWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSpeed.maxCurve.m_Curve.Array.data[0].inWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSpeed.maxCurve.m_Curve.Array.data[1].inWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSpeed.maxCurve.m_Curve.Array.data[0].outWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: InitialModule.startSpeed.maxCurve.m_Curve.Array.data[1].outWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[0].inWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[1].inWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[0].outWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 5945067576869167046, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
-      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[1].outWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
     - target: {fileID: 7256485268251107490, guid: ff332ea7bb9842343b916755a5bbc049, type: 3}
       propertyPath: m_Name
       value: PF_WindowWeather
@@ -247890,6 +247705,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555658832241497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247909,6 +247732,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555658862678424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247928,6 +247759,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555658921001121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247947,6 +247786,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555658922747160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247966,6 +247813,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555658970778052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247985,6 +247840,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555659030407583
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248004,6 +247867,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555659137005561
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248023,6 +247894,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555659642864040
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248042,6 +247921,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555659720506350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248061,6 +247948,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555659864149096
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248080,6 +247975,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555659968627203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248099,6 +248002,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660151011115
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248118,6 +248029,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660163443192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248137,6 +248056,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660184019409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248156,6 +248083,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660324637612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248175,6 +248110,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660382234081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248194,6 +248137,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660408065987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248213,6 +248164,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660495834357
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248232,6 +248191,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660505214213
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248251,6 +248218,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660522388983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248270,6 +248245,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660551229655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248289,6 +248272,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660576884494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248308,6 +248299,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660607698510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248327,6 +248326,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660630636696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248346,6 +248353,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660689735620
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248365,6 +248380,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!114 &5925555660738503097
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248384,6 +248407,14 @@ MonoBehaviour:
   openSpeed: 5
   isOpen: 0
   doorId: 
+  doorAudioSource: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  doorSounds: []
+  soundVolume: 0.85
+  minPitch: 0.92
+  maxPitch: 1.08
+  minHearDistance: 1.5
+  maxHearDistance: 12
 --- !u!1001 &5933140287503143747
 PrefabInstance:
   m_ObjectHideFlags: 0
