@@ -1820,6 +1820,10 @@ MonoBehaviour:
   reloadSceneIfNoUI: 1
   contactCatchRadius: 0.65
   maxCatchHeightDiff: 1.8
+  alertMixerGroup: {fileID: 7026100359760830074, guid: 87fce0b4a8a5e2f4bb590e975050f502, type: 2}
+  detectedSound: {fileID: 8300000, guid: 4204010749af2434695ed738600115cb, type: 3}
+  alertVolume: 1
+  delayBeforeReload: 2
 --- !u!114 &7045109105581829442
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Audio;
 
 [RequireComponent(typeof(NavMeshAgent))]
 public class SecurityGuardAI : MonoBehaviour
@@ -64,6 +65,13 @@ public class SecurityGuardAI : MonoBehaviour
     [Header("7. Bắt ngay lập tức")]
     [SerializeField] private float contactCatchRadius = 0.65f; // Khoảng cách chạm người là thua
     [SerializeField] private float maxCatchHeightDiff = 1.8f;  // Tránh bắt nhầm nếu khác tầng
+    [Header("8. Âm thanh phát hiện")]
+    [SerializeField] private AudioMixerGroup alertMixerGroup;
+    [SerializeField] private AudioClip detectedSound;
+    [Range(0f, 1f)]
+    [SerializeField] private float alertVolume = 1f;
+    [SerializeField] private float delayBeforeReload = 1.2f;
+    private AudioSource alertAudioSource;
 
     private NavMeshAgent agent;
     private Transform player;
@@ -84,6 +92,11 @@ public class SecurityGuardAI : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
         if (flashlightOrigin == null && flashlight != null) flashlightOrigin = flashlight.transform;
+        alertAudioSource = gameObject.AddComponent<AudioSource>();
+        alertAudioSource.playOnAwake = false;
+        alertAudioSource.spatialBlend = 0f;
+        if (alertMixerGroup != null)
+            alertAudioSource.outputAudioMixerGroup = alertMixerGroup;
     }
 
     private void OnEnable()
@@ -432,6 +445,17 @@ public class SecurityGuardAI : MonoBehaviour
         if (animator != null && !string.IsNullOrEmpty(speedParam))
             animator.SetFloat(speedParam, 0f);
 
-        TriggerGameOver(); // Gọi thẳng Game Over, không chờ gameOverDelay
+        StartCoroutine(PlaySoundThenGameOver());
+    }
+
+    private IEnumerator PlaySoundThenGameOver()
+    {
+        if (detectedSound != null && alertAudioSource != null)
+        {
+            alertAudioSource.PlayOneShot(detectedSound, alertVolume);
+            yield return new WaitForSecondsRealtime(delayBeforeReload);
+        }
+        TriggerGameOver();
     }
 }
+    

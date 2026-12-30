@@ -38,15 +38,18 @@ public class PlayerInteract : MonoBehaviour
 
         DoorInteraction targetDoor = null;
         WorldItemPickup targetPickup = null;
+        PowerBreakerInteract targetBreaker = null;
 
         if (Physics.Raycast(ray, out hit, interactRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
             targetDoor = hit.collider.GetComponentInParent<DoorInteraction>();
             if (targetDoor == null)
                 targetPickup = hit.collider.GetComponentInParent<WorldItemPickup>();
+            if (targetDoor == null && targetPickup == null)
+                targetBreaker = hit.collider.GetComponentInParent<PowerBreakerInteract>();
         }
 
-        bool hasTarget = targetDoor != null || targetPickup != null;
+        bool hasTarget = targetDoor != null || targetPickup != null || targetBreaker != null;
 
         // Đổi màu tâm nhìn khi chỉ đúng vào vật có thể tương tác
         if (crosshairImage != null)
@@ -65,6 +68,12 @@ public class PlayerInteract : MonoBehaviour
             {
                 interactPromptText.gameObject.SetActive(true);
                 interactPromptText.text = $"{activeKey}: {(targetDoor.isOpen ? "Đóng cửa" : "Mở cửa")}";
+
+            }
+            else if (targetBreaker != null)
+            {
+                interactPromptText.gameObject.SetActive(true);
+                interactPromptText.text = $"{activeKey}: {targetBreaker.GetPromptText()}";
             }
             else
             {
@@ -91,6 +100,12 @@ public class PlayerInteract : MonoBehaviour
                     if (toastNotification != null)
                         toastNotification.Show("Túi đồ đã đầy", new Color32(0xD9, 0xA4, 0x41, 0xFF));
                 }
+            }
+            else if (targetBreaker != null)
+            {
+                targetBreaker.Interact();
+                if (toastNotification != null && !targetBreaker.isPowerOn)
+                    toastNotification.Show("Đã ngắt toàn bộ điện và camera!");
             }
         }
     }

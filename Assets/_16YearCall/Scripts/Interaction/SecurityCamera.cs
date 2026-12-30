@@ -25,6 +25,7 @@ public class SecurityCamera : MonoBehaviour
     private float initialZ;
     private Transform player;
     private bool isCaught = false;
+    [SerializeField] private bool isPowered = true;
 
     private void Start()
     {
@@ -43,7 +44,7 @@ public class SecurityCamera : MonoBehaviour
 
     private void Update()
     {
-        if (isCaught) return;
+        if (isCaught || !isPowered) return;
 
         // 1. Xoay trái - phải mượt theo hàm Sin
         float offsetAngle = Mathf.Sin(Time.time * sweepSpeed + startPhase) * sweepAngle;
@@ -108,5 +109,15 @@ public class SecurityCamera : MonoBehaviour
         Vector3 rightDir = Quaternion.Euler(0, detectAngle, 0) * origin.forward;
         Gizmos.DrawRay(origin.position, leftDir * detectRange);
         Gizmos.DrawRay(origin.position, rightDir * detectRange);
+
+    }
+    public void SetPower(bool on)
+    {
+        isPowered = on;
+        if (sensorOrigin != null)
+        {
+            Light redLight = sensorOrigin.GetComponent<Light>();
+            if (redLight != null) redLight.enabled = on;
+        }
     }
 }
